@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Pet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>{{ pet.name }}</h2>
+
+<img src="{{ url_for('static', filename='uploads/' + pet.image) }}" width="250"><br><br>
+
+Price: ₹{{ pet.price }}<br>
+Status: {{ pet.status }}<br><br>
+
+{% if pet.status == "Available" %}
+<a href="/book-pet/{{ pet.id }}">Book Pet</a>
+{% else %}
+<p>Already Booked</p>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PetWell Connect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>🐾 PetWell Connect</h1>
+
+<a href="/add-pet">Add Pet</a>
+<a href="/logout">Logout</a>
+
+{% for pet in pets %}
+<div class="card">
+    <img src="{{ url_for('static', filename='uploads/' + pet.image) }}" width="150"><br>
+    <b>{{ pet.name }}</b><br>
+    Price: ₹{{ pet.price }}<br>
+    Status: {{ pet.status }}<br>
+
+    <a href="/view-pet/{{ pet.id }}">View</a>
+</div>
+{% endfor %}
+
+</body>
+</html>

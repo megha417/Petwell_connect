@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Pet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>Add Pet</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    Name:<br>
+    <input type="text" name="name" required><br><br>
+
+    Price:<br>
+    <input type="number" name="price" required><br><br>
+
+    Image:<br>
+    <input type="file" name="image" required><br><br>
+
+    <button>Add Pet</button>
+</form>
+
+</body>
+</html>
